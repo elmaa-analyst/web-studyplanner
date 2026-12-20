@@ -3,20 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Study Planner</title>
+  <title>Cute Study Planner</title>
   <link rel="stylesheet" href="style.css">
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
-  <main class="container">
-    <h1>Study Planner</h1>
-    <form id="task-form">
-      <input type="text" id="task-input" placeholder="Mau belajar apa hari ini?" required>
-      <input type="time" id="time-input">
-      <button type="submit">Tambah</button>
-    </form>
-    <ul id="task-list"></ul>
+  <div class=""wallpaper-overlay"></div>
+
+  <main class="desktop-grid">
+    <section class="card task-card">
+      <header class="card-header">
+        <h1>Study Planner</h1>
+        <span id="progress-label">0% selesai</span>
+      </header>
+
+      <div class="progress-track" aria-label="Progres harian">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+
+      <form id="task-form">
+        <input type="text" id="task-input" placeholder="Mau ngapain aja hari ini?" required>
+        <input type="time" id="time-input">
+        <button type="submit">Tambah</button>
+      </form>
+
+      <ul id="task-list"></ul>
+    </section>
+
+    <section class="card pomodoro-card">
+      <h2>Timer Pomodoro</h2>
+      <div id="timer-display" class="timer-display">20:00</div>
+      <div class="timer-settings">
+        <label>Fokus (mnt) <input type="number" id="focus-minutes" min="1" max="120" value="20"></label>
+        <label>Istirahat (mnt) <input type="number" id="break-minutes" min="1" max="60" value="10"></label>
+      </div>
+      <div class="timer-actions">
+        <button type="button" id="start-btn">Mulai</button>
+        <button type="button" id="pause-btn">Pause</button>
+        <button type="button" id="reset-btn">Reset</button>
+      </div>
+    </section>
+
+    <section class="card journal-card">
+      <h2>Jurnal Hari Ini</h2>
+      <input type="date" id="journal-date">
+      <textarea id="journal-input" rows="5" placeholder="Tulis refleksi atau hal yang dipelajari hari ini..."></textarea>
+      <button type="button" id="save-journal-btn">Simpan Jurnal</button>
+    </section>
+
+    <section class="card notes-card">
+      <h2>Rangkuman & Link Referensi</h2>
+      <textarea id="notes-input" rows="6" placeholder="Catat poin penting materi atau tempel link referensi belajar..."></textarea>
+    </section>
   </main>
+
 
   <script src="app.js"></script>
 </body>
