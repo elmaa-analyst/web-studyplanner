@@ -143,5 +143,87 @@ notesInput.addEventListener('input', () => {
   localStorage.setItem('studyNotes', notesInput.value);
 });
 
+function saveAndRenderTasks() {
+  localStorage.setItem('studyTasks', JSON.stringify(tasks));
+  taskList.innerHTML = '';
+
+  tasks.forEach((task, index) => {
+    const li = document.createElement('li');
+    li.className = `task-item ${task.done ? 'done' : ''}`;
+
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = Boolean(task.done);
+    checkbox.addEventListener('change', () => {
+      tasks[index].done = checkbox.checked;
+      saveAndRenderTasks();
+    });
+
+    const span = document.createElement('span');
+    span.className = 'task-text';
+    span.textContent = task.time ? `[${task.time}] ${task.text}` : task.text;
+
+    const actions = document.createElement('div');
+    actions.className = 'task-actions';
+
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.textContent = 'Edit';
+    editBtn.addEventListener('click', () => {
+      startInlineEdit(li, task, index);
+    });
+
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.textContent = 'Hapus';
+    delBtn.addEventListener('click', () => {
+      tasks.splice(index, 1);
+      saveAndRenderTasks();
+    });
+
+    actions.append(editBtn, delBtn);
+    li.append(checkbox, span, actions);
+    taskList.appendChild(li);
+  });
+
+  updateProgress();
+}
+
+function startInlineEdit(li, task, index) {
+  li.innerHTML = '';
+
+  const textEdit = document.createElement('input');
+  textEdit.type = 'text';
+  textEdit.value = task.text;
+
+  const timeEdit = document.createElement('input');
+  timeEdit.type = 'time';
+  timeEdit.value = task.time || '';
+
+  const saveBtn = document.createElement('button');
+  saveBtn.type = 'button';
+  saveBtn.textContent = 'Simpan';
+  saveBtn.addEventListener('click', () => {
+    const updatedText = textEdit.value.trim();
+    if (!updatedText) return;
+    tasks[index] = {
+      ...task,
+      text: updatedText,
+      time: timeEdit.value,
+    };
+    saveAndRenderTasks();
+  });
+
+  const cancelBtn = document.createElement('button');
+  cancelBtn.type = 'button';
+  cancelBtn.textContent = 'Batal';
+  cancelBtn.addEventListener('click', () => {
+    saveAndRenderTasks();
+  });
+
+  li.append(textEdit, timeEdit, saveBtn, cancelBtn);
+  textEdit.focus();
+}
+
 syncTimerFromInputs();
 saveAndRenderTasks();
