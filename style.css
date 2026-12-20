@@ -1,0 +1,127 @@
+:root {
+  --bg-card: rgba(255, 250, 252, 0.82);
+  --text-main: #2d2638;
+  --accent: #e57fa8;
+  --accent-soft: #fce4ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 15% 20%, #ffd6e7 0%, transparent 45%),
+    radial-gradient(circle at 85% 30%, #d8ecff 0%, transparent 45%),
+    linear-gradient(135deg, #fff5f8, #eef6ff);
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.wallpaper-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+}
+
+.desktop-grid {
+  position: relative;
+  z-index: 1;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(80, 55, 95, 0.12);
+}
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background: var(--accent-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 10px 0 16px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+#task-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: grid;
+  gap: 8px;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.task-item.done .task-text {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.timer-display {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 8px 0 12px;
+}
+
+.timer-settings {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.timer-settings input,
+#journal-input,
+#notes-input,
+#task-form input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #e2d4e8;
+}
+
+#task-form {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
