@@ -225,5 +225,102 @@ function startInlineEdit(li, task, index) {
   textEdit.focus();
 }
 
+const MOCHI_KEY = "study_planner_mochi_v2";
+
+const mochiEl = {
+  level: document.getElementById("mochi-level"),
+  energyBar: document.getElementById("mochi-energy-bar"),
+  happyBar: document.getElementById("mochi-happy-bar"),
+  avatar: document.getElementById("mochi-avatar"),
+  status: document.getElementById("mochi-status"),
+  feedBtn: document.getElementById("mochi-feed-btn"),
+  petBtn: document.getElementById("mochi-pet-btn"),
+  playBtn: document.getElementById("mochi-play-btn"),
+  sleepBtn: document.getElementById("mochi-sleep-btn")
+};
+
+let mochi = JSON.parse(localStorage.getItem(MOCHI_KEY) || "null") || {
+  energy: 80,
+  happy: 80,
+  xp: 0,
+  level: 1,
+  mood: "Semangat",
+  face: "(｡•̀ᴗ-)✧",
+  text: "Siap nemenin belajar.",
+  anim: "walk"
+};
+
+function clamp(v) {
+  return Math.max(0, Math.min(100, v));
+}
+
+function saveAndRenderMochi() {
+  if (mochi.xp >= 100) {
+    mochi.xp -= 100;
+    mochi.level += 1;
+    mochi.text = `Yeay! Mochi naik ke Level ${mochi.level}!`;
+  }
+  localStorage.setItem(MOCHI_KEY, JSON.stringify(mochi));
+
+  if (mochiEl.level) mochiEl.level.textContent = `Lv. ${mochi.level} • ${mochi.mood}`;
+  if (mochiEl.energyBar) mochiEl.energyBar.style.width = `${mochi.energy}%`;
+  if (mochiEl.happyBar) mochiEl.happyBar.style.width = `${mochi.happy}%`;
+  if (mochiEl.avatar) {
+    mochiEl.avatar.textContent = mochi.face;
+    mochiEl.avatar.className = `mochi-avatar ${mochi.anim}`;
+  }
+  if (mochiEl.status) mochiEl.status.textContent = mochi.text;
+}
+
+mochiEl.feedBtn?.addEventListener("click", () => {
+  mochi.energy = clamp(mochi.energy + 20);
+  mochi.happy = clamp(mochi.happy + 5);
+  mochi.xp += 15;
+  mochi.mood = "Kenyang";
+  mochi.face = "(๑´ڡ`๑)";
+  mochi.text = "Nyam! Energi Mochi naik.";
+  mochi.anim = "walk";
+  saveAndRenderMochi();
+});
+
+mochiEl.petBtn?.addEventListener("click", () => {
+  mochi.happy = clamp(mochi.happy + 15);
+  mochi.xp += 10;
+  mochi.mood = "Senang";
+  mochi.face = "( ˘ ³˘)♥";
+  mochi.text = "Mochi senang dielus!";
+  mochi.anim = "walk";
+  saveAndRenderMochi();
+});
+
+mochiEl.playBtn?.addEventListener("click", () => {
+  if (mochi.energy < 15) {
+    mochi.mood = "Capek";
+    mochi.face = "(×_×)";
+    mochi.text = "Mochi capek, kasih snack atau tidur dulu ya.";
+    saveAndRenderMochi();
+    return;
+  }
+  mochi.energy = clamp(mochi.energy - 15);
+  mochi.happy = clamp(mochi.happy + 20);
+  mochi.xp += 25;
+  mochi.mood = "Aktif";
+  mochi.face = "＼(＾▽＾)／";
+  mochi.text = "Asyik! Mochi lari-lari senang.";
+  mochi.anim = "walk";
+  saveAndRenderMochi();
+});
+
+mochiEl.sleepBtn?.addEventListener("click", () => {
+  mochi.energy = clamp(mochi.energy + 35);
+  mochi.mood = "Tidur";
+  mochi.face = "(－_－) zzZ";
+  mochi.text = "Sstt... Mochi lagi isi ulang tenaga.";
+  mochi.anim = "sleep";
+  saveAndRenderMochi();
+});
+
+saveAndRenderMochi();
+
 syncTimerFromInputs();
 saveAndRenderTasks();
