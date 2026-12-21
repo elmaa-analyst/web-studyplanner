@@ -267,3 +267,234 @@ textarea {
   margin-top: 10px;
   width: 100%;
 }
+
+body,
+body[data-theme="monster-blue"] {
+  --bg-card: rgba(14, 28, 54, 0.72);
+  --bg-card-hover: rgba(20, 38, 72, 0.82);
+  --text-main: #f0f6ff;
+  --text-muted: #a5c3eb;
+  --accent: #3b9df8;
+  --accent-hover: #58aeff;
+  --border-card: rgba(255, 255, 255, 0.12);
+  background:
+    linear-gradient(rgba(10, 22, 51, 0.2), rgba(10, 22, 51, 0.3)),
+    url("assets/wallpaper-\ monster.jpg.jpeg") center / cover fixed no-repeat,
+    #0a1633;
+}
+
+.theme-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+}
+
+.theme-bar select {
+  background: transparent;
+  color: var(--text-main);
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.desktop-grid {
+  align-items: start;
+}
+
+.mochi-widget {
+  align-self: start;
+}
+
+.task-card .card-header {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.task-card form,
+.task-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.task-card input[type="text"] {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+.task-card input[type="time"] {
+  flex: 0 0 auto;
+  max-width: 105px;
+}
+
+.task-card button[type="submit"],
+.task-card #add-task-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.mochi-stats {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+  color: #a5c3eb;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-row span {
+  width: 52px;
+}
+
+.stat-bar {
+  flex: 1;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.stat-bar > div {
+  height: 100%;
+  background: #3b9df8;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.mochi-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  padding: 14px 0 10px;
+}
+
+.mochi-avatar {
+  font-size: 1.9rem;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  display: inline-block;
+}
+
+.mochi-avatar.walk {
+  animation: mochiWalk 4.5s ease-in-out infinite;
+}
+
+.mochi-avatar.sleep {
+  animation: mochiSleep 2.5s ease-in-out infinite;
+}
+
+.mochi-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.mochi-actions button {
+  padding: 6px 4px;
+  font-size: 0.8rem;
+}
+
+@keyframes mochiWalk {
+  0%   { transform: translateX(-38px) translateY(0); }
+  12%  { transform: translateX(-18px) translateY(-4px); }
+  25%  { transform: translateX(0) translateY(0); }
+  37%  { transform: translateX(18px) translateY(-4px); }
+  50%  { transform: translateX(38px) translateY(0); }
+  62%  { transform: translateX(18px) translateY(-4px); }
+  75%  { transform: translateX(0) translateY(0); }
+  87%  { transform: translateX(-18px) translateY(-4px); }
+  100% { transform: translateX(-38px) translateY(0); }
+}
+
+@keyframes mochiSleep {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50%      { transform: scale(0.95); opacity: 0.7; }
+}
+
+.desktop-grid {
+  align-items: start;
+}
+
+.mochi-widget {
+  align-self: start;
+  margin-top: 0;
+}
+
+@media (min-width: 900px) {
+  .desktop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+  }
+
+  .mochi-widget {
+    grid-column: 2;
+    grid-row: 2;
+    position: static !important;
+    transform: none !important;
+    transition: none !important;
+    align-self: start;
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .desktop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    align-items: start;
+    gap: 16px;
+  }
+
+  /* Tarik Mochi naik ke tepat di bawah Pomodoro tanpa mengubah tinggi Study Planner */
+  .mochi-widget {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    margin-top: 310px; /* sesuaikan 260px - 360px sesuai tinggi kartu Pomodoro */
+    position: static !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media (min-width: 900px) {
+  .desktop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "tasks timer journal"
+      "tasks mochi journal"
+      "notes mochi .";
+    align-items: start;
+    gap: 16px;
+  }
+
+  .task-card { grid-area: tasks; }
+  .pomodoro-card { grid-area: timer; } /* sesuaikan dengan class kartu Pomodoro */
+  .journal-card { grid-area: journal; } /* sesuaikan dengan class kartu Jurnal */
+  .notes-card { grid-area: notes; }
+  .mochi-widget {
+    grid-area: mochi;
+    position: static !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
